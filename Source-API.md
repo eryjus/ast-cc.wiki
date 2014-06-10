@@ -56,5 +56,8 @@ An attribute of type "type" and name "name" will generate the following code by 
 * **$no-inlines** specifies that ast-cc will not generate inline access methods.  In other words, no public access to the attribute.
 * **$no-init** with is specified init value will not generate a formal parameter for initialization in the _factory_ method.  Instead, the attribute will be initialized to the value specified in _init_.  _init_ will be emitted directly to the target source without any semantic checking for the target language.
 
+## Function Specification
+A $func specification will define a class method for the ast-cc class node.
+
 ## Factory Specification
 A **$factory** specification will define the return type of the empty method and the factory method.  Typically, this is used in conjunction with **$inherits** to specify the type of the super-class.
