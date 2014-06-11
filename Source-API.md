@@ -57,7 +57,19 @@ An attribute of type "type" and name "name" will generate the following code by 
 * **$no-init** with is specified init value will not generate a formal parameter for initialization in the _factory_ method.  Instead, the attribute will be initialized to the value specified in _init_.  _init_ will be emitted directly to the target source without any semantic checking for the target language.
 
 ## Function Specification
-A $func specification will define a class method for the ast-cc class node.
+A $func specification will define a class method for the ast-cc class node.  $func specifications are parsed with the following rules:
+
+> _func_ := **$func** **$spec** **'('** _spec_ **')'** **'='** ( **$external** | **$virtual** | _code_ )
+> _code_ := **'{'** _block-of-code_ **'}'**
+
+* $spec specifies the formal part of a method declaration in its entirety (less any terminator like a ';' character).  _spec_ will be emitted directly to the target source without any semantic checking for the target language.
+* $external specifies that the implementation of the method will not appear in this source, but will instead be implemented separately in the target source language (or compatible).
+* $virtual specifies that the function is a pure virtual function (or abstract function if you prefer).  Keep in mind that this will also likely mean you will not be able to create an instance of this class node directly.
+* _code_ is a block of code directly emitted to the target source file.  It includes the opening and closing **'{'** and **'}'** brackets, which are also emitted to the target source file.  This code is emitted directly without any lexical, syntax, or semantic checking for the target source language.
 
 ## Factory Specification
-A **$factory** specification will define the return type of the empty method and the factory method.  Typically, this is used in conjunction with **$inherits** to specify the type of the super-class.
+A **$factory** specification will define the return type of the empty method and the factory method.  Typically, this is used in conjunction with **$inherits** to specify the type of the super-class.  The following rules is used to parse a $factory clause:
+
+> _factory_ := **$factory** **'('** _name_ **')'**
+
+* $factory and the associated _name_ specify the super-class that a factory function or empty function will return.  In the case that a $factory specification is omitted, then the return types for these functions is the class itself.
