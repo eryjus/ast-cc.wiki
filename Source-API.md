@@ -12,6 +12,15 @@ The following symbols have special meaning to ast-cc and are utilized in the ast
 * $class
 * $inherits
 * $abstract
+* $type
+* $name
+* $no-inlines
+* $no-init
+* $func
+* $spec
+* $external
+* $virtual
+* $factory
 
 ## Class Specifications
 A $class specification will define a node of the Abstract Syntax Tree.  A $class is parsed with the following rule:
