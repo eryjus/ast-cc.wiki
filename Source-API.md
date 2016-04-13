@@ -65,8 +65,19 @@ When the **_abstract_** keyword is used, it specifies that the node type cannot 
 Note that circular inheritance is not supported.  However, since all the declarations are declared prior to attribute definitions, the node attributes can be of any known type or node (see the Definitions Section).
 
 ## Definition Section
+While the Declaration Section will in reality define empty nodes with no attributes and no methods, these nodes are not particularly useful without adding attributes and methods.  The Definition Section is used to further define the attributes and methods that will make the resulting node far more useful in a compiler.
+
+There are 2 types of definitions that can occur in this section:
+* Attributes
+* Methods
 
 ### Attribute Definitions
+Attributes are bits of information that are to be tracked and maintained in the node type.  Attributes can be defined as the following rules:
+> _attribute_ ::= **_attr_** _nodename_ **'::'** _attrname_ **':'** _typename_ _attrspecifier_* ( **_noinit_** **'('** _initvalue_ **')'** )? **';'** 
+
+> _attrspecifier ::= **_public_** | **_protected_** | **_private_** | **_static_** | **_noinlines_** 
+
+for _attrspecifier_, only one of 
 
 ### Method Definitions
 
