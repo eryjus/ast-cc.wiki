@@ -72,13 +72,16 @@ There are 2 types of definitions that can occur in this section:
 * Methods
 
 ### Attribute Definitions
-Attributes are bits of information that are to be tracked and maintained in the node type.  Attributes can be defined as the following rules:
+Attributes are bits of information that are to be tracked and maintained in the node type.  By default, attributes will also generate in-line access methods automatically that will Get_ and Set_ the attribute.
+
+Attributes can be defined as the following rules:
 > _attrspecifier ::= ( **_private_** | **_protected_** | **_public_** | **_static_** | **_noinlines_** )
 
 > _attribute_ ::= **_attr_** _nodename_ **'::'** _attrname_ **':'** _typename_ _attrspecifier_* ( **_noinit_** **'('** _initvalue_ **')'** )? **';'** 
 
+for _attrspecifier_, only one of **_private_**, **_protected_**, or **_public_** can be specified and if omitted, **_private_** is the default access privilege.  **_static_** is used to specify a static attribute (a single attribute storage location across all instances).  **_nolines_** is used to disable the default access method generation.
 
-for _attrspecifier_, only one of 
+When **_noinit_** is specified, then there will be no initialization parameter for the Factory() method and the default value for the attribute will be taken from the value specified in parenthesis.  This value may be a function call that returns the proper initialization value, such as `Expression::Empty()`.
 
 ### Method Definitions
 
