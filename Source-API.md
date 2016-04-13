@@ -73,7 +73,8 @@ There are 2 types of definitions that can occur in this section:
 
 ### Attribute Definitions
 Attributes are bits of information that are to be tracked and maintained in the node type.  Attributes can be defined as the following rules:
-> _attrspecifier ::= ( **_protected_** | **_private_** | **_public_** | **_static_** | **_noinlines_** )
+> _attrspecifier ::= ( **_private_** | **_protected_** | **_public_** | **_static_** | **_noinlines_** )
+
 > _attribute_ ::= **_attr_** _nodename_ **'::'** _attrname_ **':'** _typename_ _attrspecifier_* ( **_noinit_** **'('** _initvalue_ **')'** )? **';'** 
 
 
