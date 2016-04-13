@@ -64,6 +64,12 @@ When the **_abstract_** keyword is used, it specifies that the node type cannot 
 
 Note that circular inheritance is not supported.  However, since all the declarations are declared prior to attribute definitions, the node attributes can be of any known type or node (see the Definitions Section).
 
+## Definition Section
+
+### Attribute Definitions
+
+### Method Definitions
+
 ***
 _**The following API documentation is from v0.0 and is included here for historical reasons.**_
 
