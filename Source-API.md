@@ -71,3 +71,4 @@ Note that circular inheritance is not supported.  However, since all the declara
 ### Method Definitions
 
 ***
+For v0.0 Source API documentation, see [v0.0 Source API](https://github.com/eryjus/ast-cc/wiki/v0.0-Source-API)
